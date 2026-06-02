@@ -1,0 +1,29 @@
+COSAS PARA IA
+
+Buscar crédito por persona
+credits[credits['person_id'] == 3748]
+
+Buscar producciones por persona con la id de la persona
+
+productions_by_person[3748]
+
+
+Representar grafo de una producción
+
+peli_objetivo = 'tm84618'
+vecinos = list(G.neighbors(peli_objetivo))
+
+nodos_a_dibujar = [peli_objetivo] + vecinos[:15]
+sub_G = G.subgraph(nodos_a_dibujar)
+
+nx.draw(sub_G, with_labels=True, node_size=900, font_size=8)
+
+
+for i, row in titles.iterrows():
+    id = row['id']
+    title = row['title']
+    score = row['imdb_score']
+    G.add_node(id, title=title, score=score)
+
+
+la i guarda el valor numerico de la fila y row guarda el contenido de la fila, si se quita i da error por eso se pone
